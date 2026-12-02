@@ -1,0 +1,45 @@
+name: Add submitted station
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: curated-json # one writer to curated.json at a time
+  cancel-in-progress: false
+jobs:
+  add:
+    if: startsWith(github.event.issue.title, '[Station]') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate and test the stream
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }} # passed as data, never pasted into the shell
+        run: |
+          set +e
+          node scripts/add-station.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Commit the new station
+        if: steps.add.outputs.code == '0'
+        env:
+          N: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "Om"
+          git config user.email "115216+omshivaprakash@users.noreply.github.com"
+          git commit -m "Add station from issue #$N" curated.json
+          git pull --rebase -q && git push
+      - name: Comment, and close if added
+        if: always() && steps.add.outputs.code != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          CODE: ${{ steps.add.outputs.code }}
+        run: |
+          gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body-file result.md
+          if [ "$CODE" = "0" ]; then gh issue close "$N" --repo "$GITHUB_REPOSITORY" --reason completed; fi

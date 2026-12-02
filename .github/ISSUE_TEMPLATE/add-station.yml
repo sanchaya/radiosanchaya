@@ -1,0 +1,89 @@
+name: Add a radio station · ನಿಲ್ದಾಣ ಸೇರಿಸಿ
+description: Suggest a live stream for radio.sanchaya.net. It is tested automatically and added if it plays.
+title: "[Station]: "
+labels: [station-submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and submit. A bot tests the stream within a few minutes. If it plays, the station is added to radio.sanchaya.net and this issue is closed. If not, the bot comments with the reason, and you can edit the issue to try again.
+        The stream must be **https://** (browsers block plain http on our site). HLS (.m3u8) streams must allow cross-origin playback.
+  - type: input
+    id: name
+    attributes:
+      label: Station name
+      placeholder: Akashvani Mysuru
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Stream URL
+      description: The direct audio stream (mp3/aac/ogg) or HLS playlist (.m3u8), not the station's web page.
+      placeholder: https://example.com/live.mp3
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Kannada
+        - Tulu
+        - Konkani
+        - Kodava
+        - Beary
+        - English
+        - Hindi
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: district
+    attributes:
+      label: District
+      options:
+        - Not in Karnataka / statewide
+        - Bagalkote
+        - Ballari
+        - Belagavi
+        - Bengaluru Rural
+        - Bengaluru Urban
+        - Bidar
+        - Chamarajanagar
+        - Chikkaballapur
+        - Chikkamagaluru
+        - Chitradurga
+        - Dakshina Kannada
+        - Davanagere
+        - Dharwad
+        - Gadag
+        - Hassan
+        - Haveri
+        - Kalaburagi
+        - Kodagu
+        - Kolar
+        - Koppal
+        - Mandya
+        - Mysuru
+        - Raichur
+        - Ramanagara
+        - Shivamogga
+        - Tumakuru
+        - Udupi
+        - Uttara Kannada
+        - Vijayapura
+        - Vijayanagara
+        - Yadgir
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: Station website (optional)
+      placeholder: https://
+  - type: input
+    id: logo
+    attributes:
+      label: Logo image URL (optional)
+      placeholder: https://example.com/logo.png

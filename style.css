@@ -103,3 +103,5 @@ footer a{color:var(--primary);}
 #pSleep{font:inherit;font-size:13px;padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);}
 @media (max-width:640px){#pSleep{max-width:84px;}}
 .p-meta .p-now{color:var(--primary);font-size:12px;}
+.toolbar .add{align-self:center;font-size:13px;font-weight:600;color:var(--primary);text-decoration:none;padding:9px 12px;border:1.5px dashed var(--primary);border-radius:8px;white-space:nowrap;}
+.toolbar .add:hover{background:var(--hover);}
