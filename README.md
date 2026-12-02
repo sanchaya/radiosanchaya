@@ -1,6 +1,6 @@
 # ರೇಡಿಯೋ ಸಂಚಯ · Radio Sanchaya
 
-A simple, static radio player for Kannada and Karnataka stations first, then India and the world. Hosted on GitHub Pages; no backend.
+A simple, static radio player for Kannada and Karnataka stations first, then India and the world. Live at https://radio.sanchaya.net (GitHub Pages; no backend).
 
 - **ಕನ್ನಡ** – stations tagged `language=kannada`, in Karnataka, or named "Kannada"
 - **ಭಾರತ** – all Indian stations · **ಜಗತ್ತು** – pick any country · **ಮೆಚ್ಚಿನವು** – favourites saved in your browser
