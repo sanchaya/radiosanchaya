@@ -40,16 +40,6 @@
   "hls": 1
  },
  {
-  "name": "Air FM Rainbow Bangalore",
-  "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio031/playlist.m3u8",
-  "homepage": "https://akashvani.gov.in/radio/live.php",
-  "favicon": "https://onlineradiohub.com/wp-content/uploads/2022/01/all-india-radio.jpg",
-  "state": "Karnataka",
-  "language": "kannada",
-  "codec": "AAC",
-  "hls": 1
- },
- {
   "name": "Akashvani Bhadravati",
   "url": "https://radio.wavespb.com/live/ad5b1f0e1fd2e000/ad5b1f0e1fd2e000.m3u8",
   "homepage": "https://akashvani.gov.in/radio/live.php",
