@@ -1,4 +1,4 @@
-import { api, clean, matches, isHls, isKannada, inKarnataka, nearestWithStation, parseCuesheet, nowNext } from './stations.js';
+import { api, clean, matches, isHls, isKannada, inKarnataka, nearestWithStation, parseCuesheet, nowNext } from './stations.js?v=20261202c'; // bump ?v= here and in index.html on each release so Cloudflare/Pages caches serve the new files
 
 const $ = id => document.getElementById(id);
 const audio = $('audio');

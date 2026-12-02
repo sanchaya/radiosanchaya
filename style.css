@@ -101,7 +101,7 @@ footer a{color:var(--primary);}
   footer{display:none;}
 }
 @media (max-height:700px){ .eyebrow,p.tagline,footer{display:none;} header.hero{padding:8px 0 4px;} }
-@media (max-height:620px){ header.hero{display:none;} .p-meta .p-now{display:none;} }
+@media (max-height:620px){ .brand,.hero-text{display:none;} header.hero{padding:6px 0 2px;} .p-meta .p-now{display:none;} }
 /* Too short to fit even one row (landscape phone, 200%+ zoom): fall back to normal page scrolling. */
 @media (max-height:420px){
   body{height:auto;min-height:100dvh;overflow:auto;}
@@ -125,3 +125,13 @@ footer a{color:var(--primary);}
 .p-meta .p-now{color:var(--primary);font-size:12px;}
 .toolbar .add{align-self:center;font-size:13px;font-weight:600;color:var(--primary);text-decoration:none;padding:9px 12px;border:1.5px dashed var(--primary);border-radius:8px;white-space:nowrap;}
 .toolbar .add:hover{background:var(--hover);}
+.sister{display:flex;gap:4px;margin-left:auto;font-size:13px;}
+.sister a{color:var(--ink-soft);text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid var(--line);}
+.sister a:hover{color:var(--primary);border-color:var(--primary);}
+.sister a[aria-current]{background:var(--primary-grad);color:#fff;border-color:transparent;}
+@media (max-width:640px){
+  .sister{font-size:12px;gap:3px;} .sister a{padding:3px 7px;}
+  /* keep the heading for screen readers; the logo already says Radio Sanchaya on a phone */
+  h1.title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  header.hero{flex-wrap:nowrap;}
+}
