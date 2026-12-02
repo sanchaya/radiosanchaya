@@ -11,7 +11,7 @@ export function parseForm(body) {
   for (const part of String(body).split(/^### /m).slice(1)) {
     const [label, ...rest] = part.split('\n');
     const v = rest.join('\n').trim();
-    out[label.trim()] = v === '_No response_' ? '' : v;
+    out[label.trim()] = v.startsWith('_No response_') ? '' : v;
   }
   return out;
 }
