@@ -27,3 +27,22 @@ assert.deepEqual(r, [1], 'falls back across mirrors');
 console.log('ok');
 assert.equal(clean([[s('f', 'https://x/f', { favicon: 'https://a.com/https://a.com/i.jpg' })]])[0].favicon, 'https://a.com/i.jpg');
 console.log('ok icons');
+import { isKannada, inKarnataka, nearestWithStation } from '../stations.js';
+assert.ok(isKannada({ language: 'kannada,english' }) && isKannada({ name: 'Radio AMR Kannada' }) && !isKannada({ language: 'tamil', name: 'Theophony' }));
+assert.ok(inKarnataka({ state: 'Karnātaka' }) && !inKarnataka({ state: 'Kerala' }));
+const D = [{ en: 'A', cx: 0, cy: 0 }, { en: 'B', cx: 10, cy: 0 }, { en: 'C', cx: 2, cy: 0 }];
+assert.equal(nearestWithStation(D, 'C', new Set(['A', 'B'])), 'A');
+assert.equal(nearestWithStation(D, 'B', new Set(['A', 'B'])), 'B');
+console.log('ok tabs/map');
+import { parseCuesheet, nowNext } from '../stations.js';
+const progs = parseCuesheet([
+  ['S.No', 'Time In', 'Time Out', 'Studio', 'Program & Description'],
+  ['1', '5:53 AM', '5:55 AM', 'A', 'Signature Tune'],
+  ['2', '12:00 PM', '12:30 PM', 'A', 'ಚಿಂತನ\n details'],
+  ['3', '11:30 PM', '12:05 AM', 'A', 'Late show'],
+]);
+assert.deepEqual(progs.map(p => [p.start, p.end, p.title]), [[353, 355, 'Signature Tune'], [720, 750, 'ಚಿಂತನ'], [1410, 1445, 'Late show']]);
+assert.equal(nowNext(progs, 725).now.title, 'ಚಿಂತನ');
+assert.equal(nowNext(progs, 725).next.title, 'Late show');
+assert.equal(nowNext(progs, 600), null);
+console.log('ok cuesheet');

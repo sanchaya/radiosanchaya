@@ -1,26 +1,39 @@
-import { api, clean, matches, isHls } from './stations.js';
+import { api, clean, matches, isHls, isKannada, inKarnataka, nearestWithStation, parseCuesheet, nowNext } from './stations.js';
 
 const $ = id => document.getElementById(id);
 const audio = $('audio');
+$('pLogo').onerror = () => { $('pLogo').src = 'img/sanchaya-logo.png'; };
 const Q = 'hidebroken=true&order=clickcount&reverse=true';
 
+const getJSON = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(url))));
+
+// Hand-checked https streams, minus any the daily check (dead.json) found down. Listed first so their URLs win when names match.
+const curated = () => Promise.all([getJSON('curated.json'), getJSON('dead.json').catch(() => [])])
+  .then(([cs, dead]) => cs.filter(c => !dead.includes(c.url))
+    .map(c => ({ ...c, stationuuid: 'cur:' + c.name, lastcheckok: 1, clickcount: 1e6 })))
+  .catch(() => []);
+
+let local; // one shared fetch feeds the Kannada, Karnataka and map tabs
+const kaStations = () => (local ||= Promise.all([
+  curated(),
+  api(`/stations/search?language=kannada&limit=300&${Q}`),
+  api(`/stations/search?state=Karnataka&countrycode=IN&limit=300&${Q}`),
+  api(`/stations/search?name=kannada&limit=100&${Q}`),
+]).then(clean).catch(e => { local = null; throw e; }));
+
 const sources = {
-  kannada: () => Promise.all([
-    // Hand-checked https streams; listed first so their URLs win when names match.
-    fetch('curated.json').then(r => r.json()).then(cs => cs.map(c => ({ ...c, lastcheckok: 1, clickcount: 1e6 }))).catch(() => []),
-    api(`/stations/search?language=kannada&limit=300&${Q}`),
-    api(`/stations/search?state=Karnataka&countrycode=IN&limit=300&${Q}`),
-    api(`/stations/search?name=kannada&limit=100&${Q}`),
-  ]),
-  india: () => api(`/stations/search?countrycode=IN&limit=600&${Q}`),
-  world: () => {
+  kannada: async () => (await kaStations()).filter(isKannada),
+  karnataka: async () => (await kaStations()).filter(s => !isKannada(s) && inKarnataka(s)),
+  map: async () => (await kaStations()).filter(s => s.district),
+  india: async () => clean(await api(`/stations/search?countrycode=IN&limit=600&${Q}`)),
+  world: async () => {
     const cc = $('country').value;
-    return api(cc ? `/stations/search?countrycode=${cc}&limit=400&${Q}` : `/stations/topclick/300?hidebroken=true`);
+    return clean(await api(cc ? `/stations/search?countrycode=${cc}&limit=400&${Q}` : `/stations/topclick/300?hidebroken=true`));
   },
-  favs: async () => readFavs(),
 };
 
-let tab = 'kannada', stations = [], current = null, hls = null, attempt = 0, stallTimer;
+let tab = 'kannada', stations = [], current = null, hls = null, attempt = 0, stallTimer, sleepTimer;
+let districts = null, mapPick = null, mapNote = '';
 const cache = {};
 
 function readFavs() {
@@ -34,10 +47,12 @@ const isFav = s => readFavs().some(f => f.stationuuid === s.stationuuid);
 async function load() {
   const key = tab === 'world' ? 'world:' + $('country').value : tab;
   $('country').hidden = tab !== 'world';
+  $('map').hidden = tab !== 'map';
   $('status').textContent = 'ಲೋಡ್ ಆಗುತ್ತಿದೆ… loading stations';
   $('list').innerHTML = '';
   try {
-    stations = tab === 'favs' ? readFavs() : (cache[key] ||= clean(await sources[tab]()));
+    stations = tab === 'favs' ? readFavs() : (cache[key] ||= await sources[tab]());
+    if (tab === 'map') await showMap();
     render();
   } catch (e) {
     delete cache[key];
@@ -45,18 +60,22 @@ async function load() {
   }
 }
 
+let shownList = [];
+
 function render() {
   const q = $('filter').value.trim();
-  const shown = stations.filter(s => matches(s, q));
+  const shown = stations.filter(s => matches(s, q) && (tab !== 'map' || !mapPick || s.district === mapPick));
   $('status').textContent = tab === 'favs' && !stations.length
     ? 'No favourites yet. Tap ♥ on any station to save it here.'
-    : `${shown.length} ನಿಲ್ದಾಣಗಳು · ${shown.length} stations`;
+    : tab === 'map' && !mapPick ? 'ಜಿಲ್ಲೆಯನ್ನು ಒತ್ತಿ · tap a district to hear its Akashvani station'
+    : `${shown.length} ನಿಲ್ದಾಣಗಳು · ${shown.length} stations${tab === 'map' ? mapNote : ''}`;
+  shownList = shown;
   $('list').replaceChildren(...shown.map(item));
 }
 
 function item(s) {
   const li = document.createElement('li');
-  li.className = 'st' + (current?.stationuuid === s.stationuuid ? ' playing' : '');
+  li.className = 'st' + (current?.name === s.name ? ' playing' : '');
   li.tabIndex = 0;
   li.setAttribute('role', 'button');
   li.setAttribute('aria-label', `Play ${s.name}`);
@@ -100,8 +119,14 @@ function play(s) {
   $('pLogo').src = s.favicon?.startsWith('https://') ? s.favicon : 'img/sanchaya-logo.png';
   markCard(s, 'playing');
   // Radio Browser asks clients to report plays; it ranks stations by this count.
-  if (s.stationuuid) api(`/url/${s.stationuuid}`).catch(() => {});
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: 'ರೇಡಿಯೋ ಸಂಚಯ' });
+  if (s.stationuuid && !s.stationuuid.startsWith('cur:')) api(`/url/${s.stationuuid}`).catch(() => {});
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: s.name, artist: 'ರೇಡಿಯೋ ಸಂಚಯ',
+      artwork: [{ src: s.favicon?.startsWith('https://') ? s.favicon : 'img/android-chrome-512x512.png', sizes: '512x512' }],
+    });
+  }
+  showSchedule();
   tryUrl();
 }
 
@@ -154,13 +179,102 @@ audio.onplaying = () => {
 };
 audio.onpause = () => { $('pToggle').textContent = '▶'; };
 audio.onerror = () => { if (!hls && audio.getAttribute('src')) fail(attempt); };
-$('pToggle').onclick = () => {
+function toggle() {
   if (!audio.paused) { clearTimeout(stallTimer); return audio.pause(); }
   if (!current) return;
   if (!audio.getAttribute('src') && !hls) attempt = 0; // station had failed: start over
   if (hls) audio.play().catch(() => {});
   else tryUrl(); // reload to rejoin the live edge after a pause
+}
+$('pToggle').onclick = toggle;
+// Lock-screen / headset controls.
+function step(dir) {
+  if (!current || !shownList.length) return;
+  const i = shownList.findIndex(x => x.name === current.name);
+  play(shownList[(i + dir + shownList.length) % shownList.length]);
+}
+if ('mediaSession' in navigator) {
+  const ms = navigator.mediaSession;
+  ms.setActionHandler('play', () => audio.paused && toggle());
+  ms.setActionHandler('pause', () => audio.pause());
+  ms.setActionHandler('stop', () => audio.pause());
+  ms.setActionHandler('nexttrack', () => step(1));
+  ms.setActionHandler('previoustrack', () => step(-1));
+}
+
+function stopAll() {
+  clearTimeout(stallTimer);
+  audio.pause();
+  hls?.destroy(); hls = null;
+  audio.removeAttribute('src');
+}
+$('pSleep').onchange = e => {
+  clearTimeout(sleepTimer);
+  const min = +e.target.value;
+  if (min) sleepTimer = setTimeout(() => { stopAll(); $('pSleep').value = ''; $('pInfo').textContent = 'ಶುಭ ರಾತ್ರಿ · sleep timer stopped playback'; }, min * 60000);
 };
+
+async function showMap() {
+  if (districts) return;
+  districts = await getJSON('districts.json');
+  const has = new Set(stations.map(s => s.district));
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${districts.w} ${districts.h}`);
+  svg.setAttribute('role', 'group');
+  svg.setAttribute('aria-label', 'Karnataka districts');
+  for (const d of districts.districts) {
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d.d);
+    path.setAttribute('class', has.has(d.en) ? 'has' : '');
+    path.setAttribute('tabindex', '0');
+    path.setAttribute('role', 'button');
+    path.setAttribute('aria-label', `${d.kn} · ${d.en}`);
+    path.dataset.en = d.en;
+    const title = document.createElementNS(NS, 'title');
+    title.textContent = `${d.kn} · ${d.en}`;
+    path.append(title);
+    const pick = () => pickDistrict(d, has);
+    path.onclick = pick;
+    path.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+    svg.append(path);
+  }
+  $('map').replaceChildren(svg);
+}
+
+function pickDistrict(d, has) {
+  mapPick = nearestWithStation(districts.districts, d.en, has);
+  const target = districts.districts.find(x => x.en === mapPick);
+  mapNote = ` · ${d.kn}` + (mapPick !== d.en ? ` → ಹತ್ತಿರದ ನಿಲ್ದಾಣ ${target.kn} · nearest station: ${target.en}` : '');
+  $('map').querySelectorAll('path').forEach(p => p.classList.toggle('sel', p.dataset.en === d.en));
+  render();
+  if (shownList[0]) play(shownList[0]);
+}
+
+// "On now" for Akashvani stations, from Prasar Bharati's public cuesheets (today only, CORS-open).
+const sheets = {};
+let scheduleTimer;
+async function showSchedule() {
+  clearInterval(scheduleTimer);
+  $('pNow').textContent = '';
+  const s = current, id = s.cuesheet;
+  if (!id) return;
+  try {
+    sheets[id] ||= fetch(`https://cuesheets.prasarbharati.org/viewsheet/${id}`).then(r => r.text()).then(html =>
+      parseCuesheet([...new DOMParser().parseFromString(html, 'text/html').querySelectorAll('tr')]
+        .map(tr => [...tr.cells].map(td => td.innerText ?? td.textContent))));
+    const progs = await sheets[id];
+    const tick = () => {
+      if (current !== s) return clearInterval(scheduleTimer);
+      const ist = Math.floor(Date.now() / 60000 + 330) % 1440;
+      const nn = nowNext(progs, ist) || nowNext(progs, ist + 1440);
+      $('pNow').textContent = nn ? `ಈಗ · now: ${nn.now.title}${nn.next ? `  ·  ಮುಂದೆ · next: ${nn.next.title}` : ''}` : '';
+    };
+    tick();
+    scheduleTimer = setInterval(tick, 60000);
+  } catch { delete sheets[id]; /* no schedule today: just leave the line empty */ }
+}
+
 $('pVol').oninput = e => { audio.volume = e.target.value; };
 
 document.querySelectorAll('nav.tabs button').forEach(btn => btn.onclick = () => {
@@ -180,3 +294,5 @@ api('/countries?order=stationcount&reverse=true&hidebroken=true').then(cs => {
 }).catch(() => {});
 
 load();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

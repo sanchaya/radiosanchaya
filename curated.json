@@ -7,7 +7,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Bengaluru Urban",
+  "cuesheet": 249
  },
  {
   "name": "VB KANNADA",
@@ -17,7 +19,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Bengaluru Urban",
+  "cuesheet": 290
  },
  {
   "name": "Amrutvarshini",
@@ -27,7 +31,8 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Bengaluru Urban"
  },
  {
   "name": "Rainbow Kannada Kaamanbilu",
@@ -37,7 +42,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Bengaluru Urban",
+  "cuesheet": 355
  },
  {
   "name": "Akashvani Bhadravati",
@@ -47,7 +54,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Shivamogga",
+  "cuesheet": 369
  },
  {
   "name": "Akashvani Bijapur",
@@ -57,7 +66,8 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Vijayapura"
  },
  {
   "name": "Akashvani Chitradurga",
@@ -67,7 +77,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Chitradurga",
+  "cuesheet": 386
  },
  {
   "name": "Akashvani Dharwad",
@@ -77,7 +89,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Dharwad",
+  "cuesheet": 472
  },
  {
   "name": "Akashvani Hassan",
@@ -87,7 +101,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Hassan",
+  "cuesheet": 379
  },
  {
   "name": "Akashvani Hospet",
@@ -97,7 +113,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Vijayanagara",
+  "cuesheet": 277
  },
  {
   "name": "Akashvani Kalaburgi (Gulbarga)",
@@ -107,7 +125,8 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Kalaburagi"
  },
  {
   "name": "Akashvani Karwar",
@@ -117,7 +136,8 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Uttara Kannada"
  },
  {
   "name": "Akashvani Madikeri",
@@ -127,7 +147,8 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Kodagu"
  },
  {
   "name": "Akashvani Mangalore",
@@ -137,7 +158,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Dakshina Kannada",
+  "cuesheet": 344
  },
  {
   "name": "Akashvani Mysuru",
@@ -147,7 +170,9 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Mysuru",
+  "cuesheet": 350
  },
  {
   "name": "Akashvani Raichur",
@@ -157,7 +182,8 @@
   "state": "Karnataka",
   "language": "kannada",
   "codec": "AAC",
-  "hls": 1
+  "hls": 1,
+  "district": "Raichur"
  },
  {
   "name": "AIR Raagam",

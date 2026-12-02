@@ -51,3 +51,33 @@ export function matches(s, q) {
 }
 
 export const isHls = (url, flag) => flag === 1 || /\.m3u8(\?|$)/i.test(url);
+
+const plain = v => (v || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const isKannada = s => /kannada|ಕನ್ನಡ/.test(plain(s.language) + ' ' + plain(s.name));
+export const inKarnataka = s => plain(s.state).includes('karnataka') || !!s.district;
+
+// Districts without their own station get the closest district (by map centroid) that has one.
+export function nearestWithStation(districts, name, has) {
+  const me = districts.find(d => d.en === name);
+  if (!me || has.has(name)) return name;
+  return districts.filter(d => has.has(d.en))
+    .reduce((best, d) => (Math.hypot(d.cx - me.cx, d.cy - me.cy) < Math.hypot(best.cx - me.cx, best.cy - me.cy) ? d : best)).en;
+}
+
+// Prasar Bharati cuesheet rows (cell texts) -> [{ start, end, title }] in minutes after midnight, IST.
+const mins = t => {
+  const m = /^(\d{1,2}):(\d{2})\s*([AP])M$/i.exec(t.trim());
+  return m && ((+m[1] % 12) + (m[3].toUpperCase() === 'P' ? 12 : 0)) * 60 + +m[2];
+};
+export function parseCuesheet(rows) {
+  return rows.filter(r => r.length > 4 && mins(r[1]) !== null && mins(r[2]) !== null).map(r => {
+    const start = mins(r[1]);
+    let end = mins(r[2]);
+    if (end <= start) end += 1440; // runs past midnight
+    return { start, end, title: r[4].trim().split('\n')[0].trim() };
+  });
+}
+export function nowNext(progs, now) {
+  const i = progs.findIndex(p => p.start <= now && now < p.end);
+  return i < 0 ? null : { now: progs[i], next: progs[i + 1] || null };
+}
