@@ -60,6 +60,7 @@ export const inKarnataka = s => plain(s.state).includes('karnataka') || !!s.dist
 export function nearestWithStation(districts, name, has) {
   const me = districts.find(d => d.en === name);
   if (!me || has.has(name)) return name;
+  if (has.has(me.near)) return me.near; // hand-set where centroids mislead (see districts.json)
   return districts.filter(d => has.has(d.en))
     .reduce((best, d) => (Math.hypot(d.cx - me.cx, d.cy - me.cy) < Math.hypot(best.cx - me.cx, best.cy - me.cy) ? d : best)).en;
 }
@@ -74,7 +75,7 @@ export function parseCuesheet(rows) {
     const start = mins(r[1]);
     let end = mins(r[2]);
     if (end <= start) end += 1440; // runs past midnight
-    return { start, end, title: r[4].trim().split('\n')[0].trim() };
+    return { start, end, title: r[4].trim().split('\n')[0].replace(/[\s/:-]+$/, '').trim() };
   });
 }
 export function nowNext(progs, now) {

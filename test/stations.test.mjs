@@ -46,3 +46,6 @@ assert.equal(nowNext(progs, 725).now.title, 'ಚಿಂತನ');
 assert.equal(nowNext(progs, 725).next.title, 'Late show');
 assert.equal(nowNext(progs, 600), null);
 console.log('ok cuesheet');
+assert.equal(nearestWithStation([...D, { en: 'U', cx: 9, cy: 0, near: 'A' }], 'U', new Set(['A', 'B'])), 'A', 'hand-set nearest wins');
+assert.equal(parseCuesheet([['1', '1:00 PM', '2:00 PM', 'A', 'Weather Report / ']])[0].title, 'Weather Report');
+console.log('ok overrides');
