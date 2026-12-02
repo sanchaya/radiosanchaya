@@ -52,6 +52,7 @@ async function load() {
   page = 0;
   $('status').textContent = 'ಲೋಡ್ ಆಗುತ್ತಿದೆ… loading stations';
   $('list').innerHTML = '';
+  $('pager').hidden = true; // don't show the previous tab's page count while this one loads
   try {
     stations = tab === 'favs' ? readFavs() : (cache[key] ||= await sources[tab]());
     if (tab === 'map') await showMap();
