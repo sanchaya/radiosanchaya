@@ -294,5 +294,45 @@
   "language": "kannada",
   "codec": "MP3",
   "hls": 0
+ },
+ {
+  "name": "Anbu FM Kannada",
+  "url": "https://stream.zeno.fm/45f9c2byfy8uv",
+  "homepage": "",
+  "favicon": "https://onlineradiohub.com/wp-content/uploads/2022/01/anbufm.jpg",
+  "state": "",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Namm Radio",
+  "url": "https://stream.zeno.fm/6quh1pfnt1duv",
+  "homepage": "",
+  "favicon": "",
+  "state": "",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Namm Radio Gulf",
+  "url": "https://stream.zeno.fm/kgw2tp5p1y5tv",
+  "homepage": "",
+  "favicon": "https://radiosindia.com/images/nammradio.jpg",
+  "state": "",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Namm Radio US",
+  "url": "https://stream.zeno.fm/kc4wg3ent1duv",
+  "homepage": "",
+  "favicon": "",
+  "state": "",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
  }
 ]
