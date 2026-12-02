@@ -48,6 +48,8 @@ async function load() {
   const key = tab === 'world' ? 'world:' + $('country').value : tab;
   $('country').hidden = tab !== 'world';
   $('map').hidden = tab !== 'map';
+  $('map').parentElement.classList.toggle('map-mode', tab === 'map');
+  page = 0;
   $('status').textContent = 'ಲೋಡ್ ಆಗುತ್ತಿದೆ… loading stations';
   $('list').innerHTML = '';
   try {
@@ -70,8 +72,48 @@ function render() {
     : tab === 'map' && !mapPick ? 'ಜಿಲ್ಲೆಯನ್ನು ಒತ್ತಿ · tap a district to hear its Akashvani station'
     : `${shown.length} ನಿಲ್ದಾಣಗಳು · ${shown.length} stations${tab === 'map' ? mapNote : ''}`;
   shownList = shown;
-  $('list').replaceChildren(...shown.map(item));
+  // Render only the page that fits on screen: no page scrolling, and far fewer DOM nodes for big lists.
+  const size = pageSize(), pages = Math.max(1, Math.ceil(shown.length / size));
+  page = Math.min(page, pages - 1);
+  $('list').replaceChildren(...shown.slice(page * size, (page + 1) * size).map(item));
+  $('pager').hidden = pages < 2;
+  $('pageInfo').textContent = `ಪುಟ ${page + 1}/${pages} · page ${page + 1} of ${pages}`;
+  $('prev').disabled = page === 0;
+  $('next').disabled = page >= pages - 1;
 }
+
+let page = 0;
+// Cards per page from the grid's real size: columns the grid made x rows of fixed height that fit.
+function pageSize() {
+  const ul = $('list'), cs = getComputedStyle(ul);
+  if (cs.overflow === 'visible') return 20; // short-screen fallback (landscape phone, big zoom): page scrolls, 20 per page
+  const gap = parseFloat(cs.rowGap) || 0, row = parseFloat(cs.gridAutoRows) || 66;
+  const cols = cs.gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+  return cols * Math.max(1, Math.floor((ul.clientHeight + gap) / (row + gap)));
+}
+
+function goPage(d) {
+  const inList = $('list').contains(document.activeElement);
+  page = Math.max(0, page + d);
+  render();
+  if (inList) $('list').firstElementChild?.focus();
+}
+$('prev').onclick = () => goPage(-1);
+$('next').onclick = () => goPage(1);
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName);
+  if (e.key === 'PageDown' || (!typing && e.key === 'ArrowRight')) { e.preventDefault(); goPage(1); }
+  else if (e.key === 'PageUp' || (!typing && e.key === 'ArrowLeft')) { e.preventDefault(); goPage(-1); }
+});
+let lastSize = 0;
+new ResizeObserver(() => {
+  const size = pageSize();
+  if (size === lastSize) return;
+  page = lastSize && Number.isFinite(lastSize) && Number.isFinite(size) ? Math.floor(page * lastSize / size) : 0; // keep the first visible card in view
+  lastSize = size;
+  render();
+}).observe($('list'));
 
 function item(s) {
   const li = document.createElement('li');
@@ -244,6 +286,7 @@ async function showMap() {
 
 function pickDistrict(d, has) {
   mapPick = nearestWithStation(districts.districts, d.en, has);
+  page = 0;
   const target = districts.districts.find(x => x.en === mapPick);
   mapNote = ` · ${d.kn}` + (mapPick !== d.en ? ` → ಹತ್ತಿರದ ನಿಲ್ದಾಣ ${target.kn} · nearest station: ${target.en}` : '');
   $('map').querySelectorAll('path').forEach(p => p.classList.toggle('sel', p.dataset.en === d.en));
@@ -278,11 +321,11 @@ async function showSchedule() {
 $('pVol').oninput = e => { audio.volume = e.target.value; };
 
 document.querySelectorAll('nav.tabs button').forEach(btn => btn.onclick = () => {
-  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('nav.tabs button').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
   tab = btn.dataset.tab;
   load();
 });
-$('filter').oninput = render;
+$('filter').oninput = () => { page = 0; render(); };
 $('country').onchange = load;
 
 api('/countries?order=stationcount&reverse=true&hidebroken=true').then(cs => {

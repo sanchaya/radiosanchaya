@@ -21,19 +21,21 @@
 </head>
 <body>
 <div class="lattice"></div>
-<div class="wrap">
+<main class="wrap">
 
 <header class="hero">
-  <a class="brand" href="https://sanchaya.org" target="_blank" rel="noopener" aria-label="ಸಂಚಯ">
+  <a class="brand" href="/" aria-label="ರೇಡಿಯೋ ಸಂಚಯ · home">
     <img src="img/sanchaya-logo.png" alt="ಸಂಚಯ logo" class="brand-logo">
   </a>
-  <div class="eyebrow">ರೇಡಿಯೋ ಸಂಚಯ · an open radio player by Sanchaya</div>
-  <h1 class="title">ರೇಡಿಯೋ <span class="accent">ಕೇಳಿ</span></h1>
+  <div class="hero-text">
+    <div class="eyebrow">ರೇಡಿಯೋ ಸಂಚಯ · an open radio player by Sanchaya</div>
+    <h1 class="title">ರೇಡಿಯೋ <span class="accent">ಕೇಳಿ</span></h1>
+  </div>
   <p class="tagline">Kannada and Karnataka radio first, then India and the world.</p>
 </header>
 
 <nav class="tabs" role="tablist">
-  <button class="active" data-tab="kannada" role="tab">ಕನ್ನಡ<span class="en">Kannada</span></button>
+  <button class="active" aria-selected="true" data-tab="kannada" role="tab">ಕನ್ನಡ<span class="en">Kannada</span></button>
   <button data-tab="karnataka" role="tab">ಕರ್ನಾಟಕ<span class="en">Karnataka · other languages</span></button>
   <button data-tab="map" role="tab">ನಕ್ಷೆ<span class="en">District map</span></button>
   <button data-tab="india" role="tab">ಭಾರತ<span class="en">India</span></button>
@@ -45,14 +47,21 @@
   <div class="toolbar">
     <input id="filter" type="search" placeholder="ಹುಡುಕಿ · filter stations" aria-label="Filter stations" autocomplete="off">
     <select id="country" aria-label="Country" hidden></select>
-    <a class="add" href="https://github.com/sanchaya/radiosanchaya/issues/new?template=add-station.yml" target="_blank" rel="noopener">＋ ನಿಲ್ದಾಣ ಸೇರಿಸಿ · Add a station</a>
+    <a class="add" href="https://github.com/sanchaya/radiosanchaya/issues/new?template=add-station.yml" target="_blank" rel="noopener">＋ ಸೇರಿಸಿ<span class="en"> · Add a station</span></a>
   </div>
   <div id="map" class="map" hidden></div>
-  <p id="status" class="status" role="status">ಲೋಡ್ ಆಗುತ್ತಿದೆ… loading stations</p>
+  <div class="statusbar">
+    <p id="status" class="status" role="status">ಲೋಡ್ ಆಗುತ್ತಿದೆ… loading stations</p>
+    <div class="pager" id="pager" hidden>
+      <button id="prev" type="button" aria-label="Previous page" aria-keyshortcuts="PageUp">‹</button>
+      <span id="pageInfo" aria-live="polite"></span>
+      <button id="next" type="button" aria-label="Next page" aria-keyshortcuts="PageDown">›</button>
+    </div>
+  </div>
   <ul id="list" class="stations"></ul>
 </div>
 
-</div>
+</main>
 
 <div class="player" id="player" hidden>
   <img id="pLogo" alt="" class="p-logo">
