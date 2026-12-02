@@ -24,7 +24,7 @@ export function clean(lists) {
     const urls = [s.url_resolved, s.url].filter(u => u?.startsWith('https://'));
     if (!urls.length) continue;
     const key = s.name.trim().toLowerCase().replace(/\s+/g, ' ');
-    const st = byName.get(key) || { ...s, name: s.name.trim(), urls: [] };
+    const st = byName.get(key) || { ...s, name: s.name.trim(), favicon: fixIcon(s.favicon), urls: [] };
     if (!byName.has(key)) byName.set(key, st);
     else st.clickcount = Math.max(st.clickcount || 0, s.clickcount || 0);
     for (const u of urls) if (!st.urls.some(x => sameUrl(x, u))) st.urls.push(u);
@@ -39,6 +39,8 @@ export function clean(lists) {
     .map(st => ({ ...st, url_resolved: st.urls[0] }));
 }
 
+// The directory has icons like 'https://a.com/https://a.com/x.jpg'; keep the last full URL.
+const fixIcon = f => (f || '').slice(Math.max(0, (f || '').lastIndexOf('https://')));
 const norm = u => u.replace(/\/+$/, '').toLowerCase();
 const sameUrl = (a, b) => norm(a) === norm(b);
 

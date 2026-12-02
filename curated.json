@@ -1,1 +1,282 @@
-[]
+[
+ {
+  "name": "Akashvani Karnataka",
+  "url": "https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio030/hlspbaudio030_Auto.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://radiosindia.com/images/air.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "VB KANNADA",
+  "url": "https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio026/hlspbaudio026_Auto.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Amrutvarshini",
+  "url": "https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio028/hlspbaudio028_Auto.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://onlineradiohub.com/wp-content/uploads/2022/08/amruthavarshini-FM.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Rainbow Kannada Kaamanbilu",
+  "url": "https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio027/hlspbaudio027_Auto.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Air FM Rainbow Bangalore",
+  "url": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio031/playlist.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://onlineradiohub.com/wp-content/uploads/2022/01/all-india-radio.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Bhadravati",
+  "url": "https://radio.wavespb.com/live/ad5b1f0e1fd2e000/ad5b1f0e1fd2e000.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/airbhadravati.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Bijapur",
+  "url": "https://radio.wavespb.com/live/8a8894314ac7be31/8a8894314ac7be31.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/RADIO_581147.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Chitradurga",
+  "url": "https://radio.wavespb.com/live/c0b739e6443d99be/c0b739e6443d99be.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/airchitradurga.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Dharwad",
+  "url": "https://radio.wavespb.com/live/449dcf0b33491e65/449dcf0b33491e65.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/RADIO_390506.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Hassan",
+  "url": "https://radio.wavespb.com/live/9b1044084099f01c/9b1044084099f01c.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/airhassan.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Hospet",
+  "url": "https://radio.wavespb.com/live/113d144f4ecf1dd5/113d144f4ecf1dd5.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/RADIO_998276.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Kalaburgi (Gulbarga)",
+  "url": "https://radio.wavespb.com/live/9b085f63b2c25275/9b085f63b2c25275.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/RADIO_797239.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Karwar",
+  "url": "https://radio.wavespb.com/live/723ab703b250900f/723ab703b250900f.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/RADIO_857926.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Madikeri",
+  "url": "https://radio.wavespb.com/live/5f58506ab7d090ec/5f58506ab7d090ec.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/RADIO_329609.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Mangalore",
+  "url": "https://radio.wavespb.com/live/3c522579906d4dcb/3c522579906d4dcb.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/airmangalore.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Mysuru",
+  "url": "https://radio.wavespb.com/live/9d18e57ddfb1d4b4/9d18e57ddfb1d4b4.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/mysuru.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Akashvani Raichur",
+  "url": "https://radio.wavespb.com/live/e39bab8a1a843e9e/e39bab8a1a843e9e.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "https://dt89je83l7epy.cloudfront.net/images/RADIO_919759.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "AIR Raagam",
+  "url": "https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudioragam/hlspbaudioragam_Auto.m3u8",
+  "homepage": "https://akashvani.gov.in/radio/live.php",
+  "favicon": "",
+  "state": "",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Janadhwani Kannada",
+  "url": "https://d3n2o48cmfppr2.cloudfront.net/svymradio.m3u8",
+  "homepage": "",
+  "favicon": "https://onlineradiohub.com/wp-content/uploads/2022/01/jana-dhwani-kannda.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "AAC",
+  "hls": 1
+ },
+ {
+  "name": "Radio AMR Kannada",
+  "url": "https://stream.zeno.fm/7g8axtgtsg0uv",
+  "homepage": "",
+  "favicon": "https://onlineradiohub.com/wp-content/uploads/2022/01/amr.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Radio AMR Kannada",
+  "url": "https://stream.zenolive.com/7g8axtgtsg0uv",
+  "homepage": "",
+  "favicon": "",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Kannada Hits",
+  "url": "https://stream.zeno.fm/68snnbug8rhvv",
+  "homepage": "",
+  "favicon": "https://radiosindia.com/images/kannadahits.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Namm Radio Kannada",
+  "url": "https://stream.zenolive.com/bbs8prb015quv",
+  "homepage": "",
+  "favicon": "https://onlineradiohub.com/wp-content/uploads/2022/01/naam-radio-kannada.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Radio Active 90.4 FM",
+  "url": "https://stream.zeno.fm/xwhhyc5nyk8uv",
+  "homepage": "",
+  "favicon": "https://onlineradiohub.com/wp-content/uploads/2023/05/radio-active-90-4-fm.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Sakkath Radio",
+  "url": "https://node-31.zeno.fm/fcsk9ryerd0uv?rj-ttl=5&rj-tok=AAABdXnVZ3sA-61zQpwDIgRWvw",
+  "homepage": "",
+  "favicon": "https://radiosindia.com/images/sakkathradio.jpg",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Radio Girmit",
+  "url": "https://stream.radiojar.com/g6dgm6m6p3hvv",
+  "homepage": "",
+  "favicon": "",
+  "state": "Karnataka",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Shaiva Lahari",
+  "url": "https://radio.shaivam.org/listen/shaiva-lahari/radio.mp3",
+  "homepage": "https://shaivam.org/",
+  "favicon": "https://shaivam.org/images/shaivam-logo-2015.png",
+  "state": "",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ },
+ {
+  "name": "Translation of the Quran in Kannada",
+  "url": "https://serverkw.quran-uni.com:8132/;",
+  "homepage": "",
+  "favicon": "",
+  "state": "",
+  "language": "kannada",
+  "codec": "MP3",
+  "hls": 0
+ }
+]

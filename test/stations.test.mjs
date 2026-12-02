@@ -25,3 +25,5 @@ let calls = 0;
 const r = await api('/x', async () => (++calls < 3 ? { ok: false, status: 503 } : { ok: true, json: async () => [1] }));
 assert.deepEqual(r, [1], 'falls back across mirrors');
 console.log('ok');
+assert.equal(clean([[s('f', 'https://x/f', { favicon: 'https://a.com/https://a.com/i.jpg' })]])[0].favicon, 'https://a.com/i.jpg');
+console.log('ok icons');
