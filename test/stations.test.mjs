@@ -10,7 +10,16 @@ assert.deepEqual(out.map(x => x.stationuuid), ['d', 'a'], 'https only, dedupe by
 assert.equal(out[0].name, 'd');
 assert.ok(matches({ name: 'Radio Mirchi', state: 'Karnataka' }, 'karna'));
 assert.ok(!matches({ name: 'Radio Mirchi' }, 'kannada'));
-assert.ok(isHls({ url_resolved: 'https://x/live.m3u8?t=1' }) && !isHls({ url_resolved: 'https://x/live.mp3' }));
+assert.ok(isHls('https://x/live.m3u8?t=1') && !isHls('https://x/live.mp3') && isHls('https://x/live', 1));
+
+const merged = clean([[
+  s('k1', 'https://a/1', { name: 'Kannada FM', url: 'https://a/1-alt', clickcount: 2 }),
+  s('k2', 'https://b/1', { name: ' kannada  fm', clickcount: 7 }),
+  s('k3', 'http://c/1', { name: 'Kannada FM' }),
+]]);
+assert.equal(merged.length, 1, 'same-name entries merge into one station');
+assert.deepEqual(merged[0].urls, ['https://a/1', 'https://a/1-alt', 'https://b/1'], 'all https URLs kept as fallbacks, in order');
+assert.equal(merged[0].clickcount, 7);
 
 let calls = 0;
 const r = await api('/x', async () => (++calls < 3 ? { ok: false, status: 503 } : { ok: true, json: async () => [1] }));

@@ -6,6 +6,8 @@ const Q = 'hidebroken=true&order=clickcount&reverse=true';
 
 const sources = {
   kannada: () => Promise.all([
+    // Hand-checked https streams; listed first so their URLs win when names match.
+    fetch('curated.json').then(r => r.json()).then(cs => cs.map(c => ({ ...c, lastcheckok: 1, clickcount: 1e6 }))).catch(() => []),
     api(`/stations/search?language=kannada&limit=300&${Q}`),
     api(`/stations/search?state=Karnataka&countrycode=IN&limit=300&${Q}`),
     api(`/stations/search?name=kannada&limit=100&${Q}`),
@@ -18,7 +20,7 @@ const sources = {
   favs: async () => readFavs(),
 };
 
-let tab = 'kannada', stations = [], current = null, hls = null;
+let tab = 'kannada', stations = [], current = null, hls = null, attempt = 0, stallTimer;
 const cache = {};
 
 function readFavs() {
@@ -91,33 +93,73 @@ function toggleFav(s) {
 
 function play(s) {
   current = s;
-  hls?.destroy(); hls = null;
-  if (isHls(s) && !audio.canPlayType('application/vnd.apple.mpegurl') && window.Hls?.isSupported()) {
-    hls = new Hls();
-    hls.loadSource(s.url_resolved);
-    hls.attachMedia(audio);
-  } else {
-    audio.src = s.url_resolved;
-  }
-  audio.play().catch(() => {});
+  attempt = 0;
   $('player').hidden = false;
   $('pName').textContent = s.name;
-  $('pInfo').textContent = describe(s);
+  $('pInfo').textContent = 'ಸಂಪರ್ಕಿಸುತ್ತಿದೆ… connecting';
   $('pLogo').src = s.favicon?.startsWith('https://') ? s.favicon : 'img/sanchaya-logo.png';
-  document.querySelectorAll('.st').forEach(el => el.classList.toggle('playing', el.getAttribute('aria-label') === `Play ${s.name}`));
+  markCard(s, 'playing');
   // Radio Browser asks clients to report plays; it ranks stations by this count.
-  api(`/url/${s.stationuuid}`).catch(() => {});
+  if (s.stationuuid) api(`/url/${s.stationuuid}`).catch(() => {});
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: 'ರೇಡಿಯೋ ಸಂಚಯ' });
+  tryUrl();
 }
 
-audio.onplaying = () => { $('pToggle').textContent = '❚❚'; $('pInfo').textContent = describe(current); };
+const urlsOf = s => s.urls || [s.url_resolved]; // favourites saved before fallbacks existed have no `urls`
+
+function tryUrl() {
+  const n = attempt, url = urlsOf(current)[n];
+  hls?.destroy(); hls = null;
+  clearTimeout(stallTimer);
+  if (isHls(url, n === 0 && current.hls) && !audio.canPlayType('application/vnd.apple.mpegurl') && window.Hls?.isSupported()) {
+    hls = new Hls();
+    hls.on(Hls.Events.ERROR, (_, d) => d.fatal && fail(n));
+    hls.loadSource(url);
+    hls.attachMedia(audio);
+  } else {
+    audio.src = url;
+  }
+  audio.play().catch(e => { if (e.name === 'NotSupportedError') fail(n); });
+  stallTimer = setTimeout(() => fail(n), 12000); // some dead streams just hang instead of erroring
+}
+
+function fail(n) {
+  if (n !== attempt) return; // a stale error from a source we already moved past
+  clearTimeout(stallTimer);
+  const urls = urlsOf(current);
+  if (++attempt < urls.length) {
+    $('pInfo').textContent = `ಲಭ್ಯವಿಲ್ಲ, ಮುಂದಿನ ಮೂಲ… unavailable, trying source ${attempt + 1} of ${urls.length}`;
+    return tryUrl();
+  }
+  hls?.destroy(); hls = null;
+  audio.removeAttribute('src');
+  $('pToggle').textContent = '▶';
+  $('pInfo').textContent = 'ಈ ನಿಲ್ದಾಣ ಈಗ ಲಭ್ಯವಿಲ್ಲ · This station is unavailable right now. Try another.';
+  markCard(current, 'dead');
+}
+
+function markCard(s, cls) {
+  document.querySelectorAll('.st').forEach(el => {
+    const me = el.getAttribute('aria-label') === `Play ${s.name}`;
+    if (cls === 'playing') el.classList.toggle('playing', me);
+    else if (me) el.classList.add(cls);
+  });
+}
+
+audio.onplaying = () => {
+  clearTimeout(stallTimer);
+  $('pToggle').textContent = '❚❚';
+  $('pInfo').textContent = describe(current);
+  markCard(current, 'playing');
+};
 audio.onpause = () => { $('pToggle').textContent = '▶'; };
-audio.onwaiting = () => { $('pInfo').textContent = 'ಸಂಪರ್ಕಿಸುತ್ತಿದೆ… connecting'; };
-audio.onerror = () => { $('pToggle').textContent = '▶'; $('pInfo').textContent = 'This stream is not working right now. Try another station.'; };
+audio.onerror = () => { if (!hls && audio.getAttribute('src')) fail(attempt); };
 $('pToggle').onclick = () => {
-  if (!audio.paused) return audio.pause();
-  if (current && hls === null && !isHls(current)) audio.src = current.url_resolved; // rejoin live edge after a pause
-  audio.play().catch(() => {});
+  if (!audio.paused) { clearTimeout(stallTimer); return audio.pause(); }
+  if (!current) return;
+  if (!audio.getAttribute('src') && !hls) attempt = 0; // station had failed: start over
+  if (hls) audio.play().catch(() => {});
+  else tryUrl(); // reload to rejoin the live edge after a pause
 };
 $('pVol').oninput = e => { audio.volume = e.target.value; };
 

@@ -15,19 +15,32 @@ export async function api(path, fetchFn = fetch) {
 }
 
 // GitHub Pages is HTTPS, so browsers block plain-http streams (mixed content); drop them.
+// Entries with the same station name are merged: each station keeps every working https URL in `urls`,
+// so the player can fall back to the next one when a stream fails.
 export function clean(lists) {
-  const seen = new Set();
-  const out = [];
+  const byName = new Map();
   for (const s of lists.flat()) {
-    const url = s.url_resolved || s.url || '';
-    if (!url.startsWith('https://') || s.lastcheckok === 0) continue;
-    const key = url.replace(/\/+$/, '').toLowerCase();
-    if (seen.has(s.stationuuid) || seen.has(key)) continue;
-    seen.add(s.stationuuid); seen.add(key);
-    out.push({ ...s, url_resolved: url, name: s.name.trim() });
+    if (s.lastcheckok === 0 || !s.name) continue;
+    const urls = [s.url_resolved, s.url].filter(u => u?.startsWith('https://'));
+    if (!urls.length) continue;
+    const key = s.name.trim().toLowerCase().replace(/\s+/g, ' ');
+    const st = byName.get(key) || { ...s, name: s.name.trim(), urls: [] };
+    if (!byName.has(key)) byName.set(key, st);
+    else st.clickcount = Math.max(st.clickcount || 0, s.clickcount || 0);
+    for (const u of urls) if (!st.urls.some(x => sameUrl(x, u))) st.urls.push(u);
   }
-  return out.sort((a, b) => (b.clickcount || 0) - (a.clickcount || 0));
+  const seenUrl = new Set();
+  return [...byName.values()]
+    .sort((a, b) => (b.clickcount || 0) - (a.clickcount || 0))
+    .filter(st => { // differently named entries for the same stream: keep the more popular one
+      const k = norm(st.urls[0]);
+      return !seenUrl.has(k) && seenUrl.add(k);
+    })
+    .map(st => ({ ...st, url_resolved: st.urls[0] }));
 }
+
+const norm = u => u.replace(/\/+$/, '').toLowerCase();
+const sameUrl = (a, b) => norm(a) === norm(b);
 
 export function matches(s, q) {
   if (!q) return true;
@@ -35,4 +48,4 @@ export function matches(s, q) {
   return [s.name, s.tags, s.state, s.language, s.country].some(v => (v || '').toLowerCase().includes(q));
 }
 
-export const isHls = s => s.hls === 1 || /\.m3u8(\?|$)/i.test(s.url_resolved);
+export const isHls = (url, flag) => flag === 1 || /\.m3u8(\?|$)/i.test(url);
